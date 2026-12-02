@@ -47,6 +47,16 @@ public class BRemoteHistoryQueryTest extends BTestNg {
         assertTrue(table.cursor.closed);
     }
 
+    public void queryReturnsNoIdsWhenOnlyLocalHistoriesExist() throws Exception {
+        TestQuerySync sync = new TestQuerySync();
+        sync.result = new FakeTable(
+                2,
+                Collections.singletonList(BHistoryId.make("supervisor", "localHistory")
+                        .encodeToString()));
+
+        assertTrue(sync.query(new BNiagaraHistoryDeviceExt(), "supervisor").isEmpty());
+    }
+
     public void queryRejectsNonTableAndInvalidSchemas() throws Exception {
         TestQuerySync sync = new TestQuerySync();
         sync.result = BString.make("not a table");
