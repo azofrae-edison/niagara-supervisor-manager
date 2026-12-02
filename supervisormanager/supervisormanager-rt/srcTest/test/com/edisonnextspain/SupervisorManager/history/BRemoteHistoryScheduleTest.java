@@ -79,6 +79,12 @@ public class BRemoteHistoryScheduleTest extends BTestNg {
                         Context.NULL));
     }
 
+    public void arrayValidatorFallsBackWhenNoPropertiesAreProvided() {
+        BRemoteHistorySync sync = new BRemoteHistorySync();
+
+        assertNull(sync.getPropertyValidator(new Property[0], Context.NULL));
+    }
+
     public void positiveIntervalPassesItsValidator() {
         BRemoteHistorySync sync = new BRemoteHistorySync();
         Property[] properties = { BRemoteHistorySync.discoveryInterval };
@@ -257,6 +263,19 @@ public class BRemoteHistoryScheduleTest extends BTestNg {
                         "copyExecutionTime",
                         new Class<?>[] { BTimeTrigger.class },
                         (Object) null));
+    }
+
+    public void snapshotRejectsAMissingImportSchedule() {
+        BRemoteHistorySync sync = new BRemoteHistorySync() {
+            @Override
+            public BTimeTrigger getImportExecutionTime() {
+                return null;
+            }
+        };
+
+        Assert.expectThrows(
+                IllegalStateException.class,
+                () -> invoke(sync, "snapshotImportExecutionTime", new Class<?>[0]));
     }
 
     private Object invoke(
