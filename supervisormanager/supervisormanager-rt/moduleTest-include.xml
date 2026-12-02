@@ -1,0 +1,14 @@
+<types>
+  <!--test.com.edisonnextspain.supervisormanager.history-->
+  <type class="test.com.edisonnextspain.supervisormanager.history.BRemoteHistoryScheduleRuntimeTest" name="RemoteHistoryScheduleRuntimeTest"/>
+  <type class="test.com.edisonnextspain.supervisormanager.history.BRemoteHistoryScheduleTest" name="RemoteHistoryScheduleTest"/>
+  <type class="test.com.edisonnextspain.supervisormanager.history.BRemoteHistoryDiscoveryTest" name="RemoteHistoryDiscoveryTest"/>
+  <type class="test.com.edisonnextspain.supervisormanager.history.BRemoteHistoryConcurrencyTest" name="RemoteHistoryConcurrencyTest"/>
+  <type class="test.com.edisonnextspain.supervisormanager.history.BRemoteHistoryFailureRuntimeTest" name="RemoteHistoryFailureRuntimeTest"/>
+  <type class="test.com.edisonnextspain.supervisormanager.history.BRemoteHistoryIntervalTest" name="RemoteHistoryIntervalTest"/>
+  <type class="test.com.edisonnextspain.supervisormanager.history.BRemoteHistoryFailureTest" name="RemoteHistoryFailureTest"/>
+  <type class="test.com.edisonnextspain.supervisormanager.history.BRemoteHistoryExecutionTest" name="RemoteHistoryExecutionTest"/>
+  <type class="test.com.edisonnextspain.supervisormanager.history.BRemoteHistoryQueryTest" name="RemoteHistoryQueryTest"/>
+  <!--test.com.edisonnextspain.supervisormanager.lic-->
+  <type class="test.com.edisonnextspain.supervisormanager.lic.BLicenseGuardTest" name="LicenseGuardTest"/>
+</types>

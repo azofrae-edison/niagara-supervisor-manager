@@ -1,0 +1,49 @@
+# Gradle build cache and artifacts
+.gradle/
+build/
+bin/
+out/
+target/
+dist/
+!gradle/wrapper/gradle-wrapper.jar
+*.gradle.bak
+*.war
+*.ear
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.iml
+
+# IDE project files (Eclipse, NetBeans)
+.classpath
+.project
+.settings/
+.netbeans/
+nbproject/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+*.lnk
+ehthumbs.db
+
+# Java compiled files
+*.class
+*.log
+
+# Local environment/gradle properties
+local.properties
+gradle-local.properties
+
+# Documentation generated files
+*.md.bak
+site/
+docs-output/
+scripts/
+.donotinclude/
+.donoticnlude/
+cookies*
+codebuild/*.txt

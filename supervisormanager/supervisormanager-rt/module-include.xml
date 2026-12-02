@@ -1,0 +1,6 @@
+<types>
+  <!--com.edisonnextspain.supervisormanager.history-->
+  <type class="com.edisonnextspain.supervisormanager.history.BRemoteHistorySync" name="RemoteHistorySync"/>
+  <!--com.edisonnextspain.supervisormanager-->
+  <type class="com.edisonnextspain.supervisormanager.BSupervisorManager" name="SupervisorManager"/>
+</types>

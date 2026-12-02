@@ -1,0 +1,79 @@
+{
+  "modules": [
+    {
+      "name": "supervisormanager",
+      "base": {
+        "default_version": "Niagara-4.15.1.16",
+        "gradle_executable": ".\\gradlew.bat",
+        "component_paths": [
+          { "path": "supervisormanager\\supervisormanager-rt", "has_tests": true }
+        ],
+        "coverage": {
+          "enabled": true,
+          "threshold_percentage": 60,
+          "report_format": "html",
+          "check_on_build": true
+        },
+        "module": {
+          "vendor": "EdisonNextSpain",
+          "name": "supervisormanager",
+          "version": "1.0",
+          "build_environment": "dev"
+        },
+        "logging": {
+          "verbose": false,
+          "log_file": ".\\build-logs\\build.log",
+          "timestamp_format": "yyyy-MM-dd HH:mm:ss"
+        },
+        "s3_bucket": "niagara-dev-cicd-bucket-artifacts"
+      },
+      "versions": {
+        "Niagara-4.15.1.16": {
+          "paths": {
+            "niagara_home": "c:\\niagara\\niagara-4.15.1.16",
+            "jdk_home": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot",
+            "niagara_user_home": "C:\\Users\\%USERNAME%\\Niagara4.15\\TridiumEMEA",
+            "signing_profile": "C:\\SigningProfiles\\Gradle_7.6.4\\edison_next_profile.xml"
+          },
+          "gradle": {
+            "version": "7.6.4",
+            "gradle_plugin_version": "7.6.20",
+            "settings_plugin_version": "7.6.3",
+            "jdk_auto_detect": true,
+            "timeout_minutes": 30,
+            "parallel_execution": false,
+            "print_stacktrace": true
+          },
+          "publishing": {
+            "destination_types": ["niagara-modules", "s3"],
+            "output_subdirectory": "modules",
+            "preserve_build_output": true
+          }
+        },
+        "Niagara-4.15.3.28": {
+          "paths": {
+            "niagara_home": "c:\\niagara\\Niagara-4.15.3.28",
+            "jdk_home": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot",
+            "niagara_user_home": "C:\\Users\\%USERNAME%\\Niagara4.15\\TridiumEMEA",
+            "signing_profile": "C:\\SigningProfiles\\Gradle_7.6.4\\edison_next_profile.xml"
+          },
+          "gradle": {
+            "version": "7.6.4",
+            "gradle_plugin_version": "7.6.22",
+            "settings_plugin_version": "7.6.3",
+            "jdk_auto_detect": true,
+            "timeout_minutes": 30,
+            "parallel_execution": false,
+            "print_stacktrace": true
+          },
+          "publishing": {
+            "destination_types": ["niagara-modules", "s3"],
+            "output_subdirectory": "modules",
+            "preserve_build_output": true
+          }
+        }
+      }
+    }
+  ]
+
+}
