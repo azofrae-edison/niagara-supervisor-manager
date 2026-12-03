@@ -203,6 +203,23 @@ public class BRemoteHistoryExecutionTest extends BTestNg {
         }
     }
 
+    public void stationProcessingExceptionIsCountedWithoutAbortingTheRun() throws Exception {
+        BNiagaraNetwork network = new BNiagaraNetwork();
+        network.add("failing", new FailingStation());
+        TestRemoteHistorySync sync = new TestRemoteHistorySync();
+        sync.networks = new BComponent[] { network };
+
+        try {
+            run(sync);
+
+            assertTrue(sync.getLatestRunSummary().startsWith("Failed:"));
+            assertTrue(sync.getLatestRunSummary().contains("stations=1"));
+            assertTrue(sync.getLatestRunSummary().contains("failures=1"));
+        } finally {
+            sync.stop();
+        }
+    }
+
     public void emptyNetworkInventoryCompletesSuccessfully() throws Exception {
         TestRemoteHistorySync sync = new TestRemoteHistorySync();
         sync.networks = new BComponent[] { new BNiagaraNetwork() };
@@ -420,6 +437,13 @@ public class BRemoteHistoryExecutionTest extends BTestNg {
         @Override
         public BNiagaraHistoryDeviceExt getHistories() {
             return null;
+        }
+    }
+
+    private static final class FailingStation extends BNiagaraStation {
+        @Override
+        public boolean getEnabled() {
+            throw new IllegalStateException("simulated station failure");
         }
     }
 
