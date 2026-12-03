@@ -10,7 +10,7 @@
         ],
         "coverage": {
           "enabled": true,
-          "threshold_percentage": 60,
+          "threshold_percentage": 90,
           "report_format": "html",
           "check_on_build": true
         },
